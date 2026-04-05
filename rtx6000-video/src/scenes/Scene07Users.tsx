@@ -8,6 +8,7 @@ import { SceneBackground } from "../components/ui/SceneBackground";
 import { NeonText } from "../components/ui/NeonText";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { GlowBorder } from "../components/ui/GlowBorder";
+import { PersonTechBG, GamingSetupBG } from "../components/ui/ImageBackground";
 
 interface DecisionNodeProps {
   label: string;
@@ -178,6 +179,8 @@ export const Scene07Users: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#030312", overflow: "hidden" }}>
+      <PersonTechBG opacity={0.45} />
+      <GamingSetupBG opacity={0.20} />
       <SceneBackground
         accentColor="#00e5ff"
         variant="default"

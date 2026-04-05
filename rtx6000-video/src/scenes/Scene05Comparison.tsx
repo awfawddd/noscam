@@ -10,6 +10,7 @@ import { ComparisonTable } from "../components/ComparisonTable";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { COMPARISON_TABLE } from "../data/gpuData";
 import { GlowBorder } from "../components/ui/GlowBorder";
+import { TechAbstractBG, GPUCloseupBG } from "../components/ui/ImageBackground";
 
 interface SplitComparisonProps {
   leftGen: string;
@@ -140,6 +141,8 @@ export const Scene05Comparison: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#020210", overflow: "hidden" }}>
+      <TechAbstractBG opacity={0.45} />
+      <GPUCloseupBG opacity={0.25} />
       <SceneBackground
         accentColor="#ff6d00"
         variant="default"

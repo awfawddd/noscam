@@ -5,30 +5,33 @@ interface ImageBackgroundProps {
   src: string;
   opacity?: number;
   blendMode?: React.CSSProperties["mixBlendMode"];
-  parallaxStrength?: number; // px of vertical parallax
+  parallaxStrength?: number;
   colorOverlay?: string;
   colorOverlayOpacity?: number;
   scale?: number;
   style?: React.CSSProperties;
+  objectPosition?: string;
 }
 
-/**
- * Cinematic image background with parallax + color grading overlay.
- * Images from Unsplash (free license – no attribution required).
- */
 export const ImageBackground: React.FC<ImageBackgroundProps> = ({
   src,
-  opacity = 0.18,
-  blendMode = "screen",
+  opacity = 0.45,
+  blendMode = "normal",
   parallaxStrength = 30,
   colorOverlay = "#000020",
-  colorOverlayOpacity = 0.55,
+  colorOverlayOpacity = 0.45,
   scale = 1.08,
   style = {},
+  objectPosition = "center",
 }) => {
   const frame = useCurrentFrame();
 
   const parallaxY = interpolate(frame, [0, 300], [0, parallaxStrength], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const fadeIn = interpolate(frame, [0, 20], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -40,10 +43,10 @@ export const ImageBackground: React.FC<ImageBackgroundProps> = ({
         inset: 0,
         overflow: "hidden",
         pointerEvents: "none",
+        opacity: fadeIn,
         ...style,
       }}
     >
-      {/* The photo */}
       <Img
         src={src}
         style={{
@@ -52,108 +55,125 @@ export const ImageBackground: React.FC<ImageBackgroundProps> = ({
           width: "100%",
           height: "100%",
           objectFit: "cover",
-          objectPosition: "center",
+          objectPosition,
           transform: `scale(${scale}) translateY(${parallaxY}px)`,
           opacity,
           mixBlendMode: blendMode,
-          filter: "saturate(1.4) contrast(1.1)",
+          filter: "saturate(1.2) contrast(1.05) brightness(0.85)",
         }}
       />
-      {/* Dark color grade overlay */}
+      {/* Dark gradient overlay — keeps text readable */}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: colorOverlay,
+          background: `${colorOverlay}`,
           opacity: colorOverlayOpacity,
+        }}
+      />
+      {/* Vignette */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.75) 100%)",
         }}
       />
     </div>
   );
 };
 
-// ─── Pre-configured variants ───────────────────────────────────────────────
+// ─── Unsplash free-license photo variants ─────────────────────────────────
 
-/** Circuit board macro – cyan tint */
-export const CircuitBoardBG: React.FC<{ opacity?: number }> = ({ opacity = 0.22 }) => (
+export const CircuitBoardBG: React.FC<{ opacity?: number }> = ({ opacity = 0.50 }) => (
   <ImageBackground
     src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
-    blendMode="screen"
-    colorOverlay="#000818"
-    colorOverlayOpacity={0.6}
-    parallaxStrength={20}
+    blendMode="normal"
+    colorOverlay="rgba(0,4,20,1)"
+    colorOverlayOpacity={0.50}
   />
 );
 
-/** GPU / graphics card closeup – magenta tint */
-export const GPUCloseupBG: React.FC<{ opacity?: number }> = ({ opacity = 0.2 }) => (
+export const GPUCloseupBG: React.FC<{ opacity?: number }> = ({ opacity = 0.50 }) => (
   <ImageBackground
     src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
-    blendMode="screen"
-    colorOverlay="#0a000a"
-    colorOverlayOpacity={0.65}
-    parallaxStrength={25}
+    blendMode="normal"
+    colorOverlay="rgba(5,0,12,1)"
+    colorOverlayOpacity={0.50}
   />
 );
 
-/** Server / data center – orange tint */
-export const DataCenterBG: React.FC<{ opacity?: number }> = ({ opacity = 0.2 }) => (
+export const DataCenterBG: React.FC<{ opacity?: number }> = ({ opacity = 0.50 }) => (
   <ImageBackground
     src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
-    blendMode="screen"
-    colorOverlay="#080400"
-    colorOverlayOpacity={0.65}
-    parallaxStrength={15}
+    blendMode="normal"
+    colorOverlay="rgba(8,2,0,1)"
+    colorOverlayOpacity={0.50}
   />
 );
 
-/** Neon gaming setup – cyan/purple tint */
-export const GamingSetupBG: React.FC<{ opacity?: number }> = ({ opacity = 0.25 }) => (
+export const GamingSetupBG: React.FC<{ opacity?: number }> = ({ opacity = 0.55 }) => (
   <ImageBackground
     src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
-    blendMode="screen"
-    colorOverlay="#000510"
-    colorOverlayOpacity={0.55}
-    parallaxStrength={30}
+    blendMode="normal"
+    colorOverlay="rgba(0,2,12,1)"
+    colorOverlayOpacity={0.45}
   />
 );
 
-/** Chip / processor macro – green tint */
-export const ChipMacroBG: React.FC<{ opacity?: number }> = ({ opacity = 0.18 }) => (
+export const ChipMacroBG: React.FC<{ opacity?: number }> = ({ opacity = 0.48 }) => (
   <ImageBackground
     src="https://images.unsplash.com/photo-1555617981-dac3772ef4b7?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
-    blendMode="screen"
-    colorOverlay="#000800"
-    colorOverlayOpacity={0.6}
-    parallaxStrength={20}
+    blendMode="normal"
+    colorOverlay="rgba(0,6,0,1)"
+    colorOverlayOpacity={0.50}
   />
 );
 
-/** Futuristic code / matrix – dark green tint */
-export const MatrixBG: React.FC<{ opacity?: number }> = ({ opacity = 0.15 }) => (
+export const MatrixBG: React.FC<{ opacity?: number }> = ({ opacity = 0.35 }) => (
   <ImageBackground
     src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
     blendMode="screen"
-    colorOverlay="#000208"
-    colorOverlayOpacity={0.7}
-    parallaxStrength={10}
+    colorOverlay="rgba(0,1,6,1)"
+    colorOverlayOpacity={0.65}
   />
 );
 
-/** Wafer / silicon fab – blue tint */
-export const WaferBG: React.FC<{ opacity?: number }> = ({ opacity = 0.2 }) => (
+export const WaferBG: React.FC<{ opacity?: number }> = ({ opacity = 0.48 }) => (
   <ImageBackground
     src="https://images.unsplash.com/photo-1562408590-e32931084e23?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
-    blendMode="screen"
-    colorOverlay="#00010a"
-    colorOverlayOpacity={0.65}
-    parallaxStrength={15}
+    blendMode="normal"
+    colorOverlay="rgba(0,1,10,1)"
+    colorOverlayOpacity={0.50}
+  />
+);
+
+// New: comparison / performance benchmark feel
+export const TechAbstractBG: React.FC<{ opacity?: number }> = ({ opacity = 0.45 }) => (
+  <ImageBackground
+    src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1920&q=80&auto=format&fit=crop"
+    opacity={opacity}
+    blendMode="normal"
+    colorOverlay="rgba(4,0,8,1)"
+    colorOverlayOpacity={0.52}
+  />
+);
+
+// New: people / user / decision making
+export const PersonTechBG: React.FC<{ opacity?: number }> = ({ opacity = 0.40 }) => (
+  <ImageBackground
+    src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=1920&q=80&auto=format&fit=crop"
+    opacity={opacity}
+    blendMode="normal"
+    colorOverlay="rgba(0,2,12,1)"
+    colorOverlayOpacity={0.55}
   />
 );

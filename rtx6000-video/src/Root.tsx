@@ -20,6 +20,7 @@ import {
   AbsoluteFill,
   Sequence,
 } from "remotion";
+import { Narrator } from "./components/Narrator";
 
 import { Scene01Hook } from "./scenes/Scene01Hook";
 import { Scene02Timeline } from "./scenes/Scene02Timeline";
@@ -108,6 +109,9 @@ const RTX6000Video: React.FC = () => {
       <Sequence from={scenes.s9Start} durationInFrames={DURATIONS.s9}>
         <Scene09Ending />
       </Sequence>
+
+      {/* ── Narrator voiceover audio ── */}
+      <Narrator />
 
       {/* ── Black flash transitions between scenes ── */}
       <SceneTransition at={scenes.s2Start - 4} />

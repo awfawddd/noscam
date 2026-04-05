@@ -136,8 +136,8 @@ export const Scene06Challenges: React.FC = () => {
   return (
     <div style={{ position: "absolute", inset: 0, background: "#010108", overflow: "hidden" }}>
       {/* Real factory/datacenter photo layers */}
-      <DataCenterBG opacity={0.22} />
-      <WaferBG opacity={0.15} />
+      <DataCenterBG opacity={0.52} />
+      <WaferBG opacity={0.40} />
       {/* Darker background for this scene */}
       <div
         style={{

@@ -128,7 +128,7 @@ export const GamingSetupBG: React.FC<{ opacity?: number }> = ({ opacity = 0.55 }
 
 export const ChipMacroBG: React.FC<{ opacity?: number }> = ({ opacity = 0.48 }) => (
   <ImageBackground
-    src="https://images.unsplash.com/photo-1555617981-dac3772ef4b7?w=1920&q=80&auto=format&fit=crop"
+    src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=1920&q=80&auto=format&fit=crop"
     opacity={opacity}
     blendMode="normal"
     colorOverlay="rgba(0,6,0,1)"

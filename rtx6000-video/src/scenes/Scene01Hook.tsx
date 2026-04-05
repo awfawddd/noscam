@@ -157,8 +157,8 @@ export const Scene01Hook: React.FC = () => {
   return (
     <div style={{ position: "absolute", inset: 0, background: "#02020a", overflow: "hidden" }}>
       {/* Real photo layers – cinematic blend */}
-      <CircuitBoardBG opacity={0.18} />
-      <GPUCloseupBG opacity={0.22} />
+      <CircuitBoardBG opacity={0.50} />
+      <GPUCloseupBG opacity={0.45} />
       <SceneBackground
         accentColor="#00e5ff"
         variant="tech"

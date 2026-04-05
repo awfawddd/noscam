@@ -31,7 +31,7 @@ export const Scene02Timeline: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#030310", overflow: "hidden" }}>
-      <CircuitBoardBG opacity={0.15} />
+      <CircuitBoardBG opacity={0.50} />
       <SceneBackground
         accentColor="#4fc3f7"
         variant="default"

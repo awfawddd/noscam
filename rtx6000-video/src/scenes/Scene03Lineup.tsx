@@ -35,8 +35,8 @@ export const Scene03Lineup: React.FC = () => {
   return (
     <div style={{ position: "absolute", inset: 0, background: "#030310", overflow: "hidden" }}>
       {/* GPU hardware photo layers */}
-      <GPUCloseupBG opacity={0.28} />
-      <CircuitBoardBG opacity={0.12} />
+      <GPUCloseupBG opacity={0.55} />
+      <CircuitBoardBG opacity={0.35} />
       <SceneBackground
         accentColor="#ea00d9"
         variant="tech"

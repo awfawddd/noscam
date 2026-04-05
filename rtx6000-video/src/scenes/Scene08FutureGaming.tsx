@@ -60,7 +60,7 @@ const FuturePanel: React.FC<FuturePanelProps> = ({ title, description, accent, l
       />
       <GlowBorder
         color={accent}
-        borderRadius="0 0 12px 12px"
+        borderRadius={12}
         padding="18px 20px"
         glowSize={14}
         fadeInStart={0}
@@ -131,8 +131,8 @@ export const Scene08FutureGaming: React.FC = () => {
   return (
     <div style={{ position: "absolute", inset: 0, background: "#020210", overflow: "hidden" }}>
       {/* Real gaming/tech photo layers */}
-      <GamingSetupBG opacity={0.30} />
-      <MatrixBG opacity={0.12} />
+      <GamingSetupBG opacity={0.55} />
+      <MatrixBG opacity={0.30} />
       {/* Animated background layers */}
       <div
         style={{

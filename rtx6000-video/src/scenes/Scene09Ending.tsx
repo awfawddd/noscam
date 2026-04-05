@@ -221,8 +221,8 @@ export const Scene09Ending: React.FC = () => {
   return (
     <div style={{ position: "absolute", inset: 0, background: "#010108", overflow: "hidden" }}>
       {/* Real GPU photo – dramatic cinematic blend */}
-      <GPUCloseupBG opacity={0.35} />
-      <CircuitBoardBG opacity={0.10} />
+      <GPUCloseupBG opacity={0.55} />
+      <CircuitBoardBG opacity={0.30} />
       {/* Radial glow reveal */}
       <div
         style={{

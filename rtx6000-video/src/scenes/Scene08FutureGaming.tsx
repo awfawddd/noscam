@@ -9,6 +9,7 @@ import { NeonText } from "../components/ui/NeonText";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { GlowBorder } from "../components/ui/GlowBorder";
 import { NodeNetwork } from "../components/NodeNetwork";
+import { GamingSetupBG, MatrixBG } from "../components/ui/ImageBackground";
 
 interface FuturePanelProps {
   title: string;
@@ -129,6 +130,9 @@ export const Scene08FutureGaming: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#020210", overflow: "hidden" }}>
+      {/* Real gaming/tech photo layers */}
+      <GamingSetupBG opacity={0.30} />
+      <MatrixBG opacity={0.12} />
       {/* Animated background layers */}
       <div
         style={{

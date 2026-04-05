@@ -9,6 +9,7 @@ import { NeonText } from "../components/ui/NeonText";
 import { Timeline } from "../components/Timeline";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { GPU_GENERATIONS } from "../data/gpuData";
+import { CircuitBoardBG } from "../components/ui/ImageBackground";
 
 export const Scene02Timeline: React.FC = () => {
   const frame = useCurrentFrame();
@@ -30,6 +31,7 @@ export const Scene02Timeline: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#030310", overflow: "hidden" }}>
+      <CircuitBoardBG opacity={0.15} />
       <SceneBackground
         accentColor="#4fc3f7"
         variant="default"

@@ -10,6 +10,7 @@ import { NodeNetwork } from "../components/NodeNetwork";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { GlowBorder } from "../components/ui/GlowBorder";
 import { DataStream } from "../components/ui/DataStream";
+import { ChipMacroBG, MatrixBG } from "../components/ui/ImageBackground";
 
 interface TechPillProps {
   label: string;
@@ -99,6 +100,8 @@ export const Scene04Tech: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#020210", overflow: "hidden" }}>
+      <ChipMacroBG opacity={0.20} />
+      <MatrixBG opacity={0.12} />
       <SceneBackground
         accentColor="#69ff47"
         variant="tech"

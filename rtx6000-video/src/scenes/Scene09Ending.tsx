@@ -8,6 +8,7 @@ import { NeonText } from "../components/ui/NeonText";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { ParticleField } from "../components/ui/ParticleField";
 import { LightStreaks } from "../components/ui/LightStreak";
+import { GPUCloseupBG, CircuitBoardBG } from "../components/ui/ImageBackground";
 
 // Abstract RTX 6090 silhouette — original geometry, no product render
 const GPUSilhouette: React.FC<{ opacity: number; frame: number }> = ({ opacity, frame }) => {
@@ -219,6 +220,9 @@ export const Scene09Ending: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#010108", overflow: "hidden" }}>
+      {/* Real GPU photo – dramatic cinematic blend */}
+      <GPUCloseupBG opacity={0.35} />
+      <CircuitBoardBG opacity={0.10} />
       {/* Radial glow reveal */}
       <div
         style={{

@@ -8,6 +8,7 @@ import { SceneBackground } from "../components/ui/SceneBackground";
 import { NeonText } from "../components/ui/NeonText";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { ParticleField } from "../components/ui/ParticleField";
+import { CircuitBoardBG, GPUCloseupBG } from "../components/ui/ImageBackground";
 
 // Abstract "GPU render" block — no real product art
 const AbstractGPUVisual: React.FC<{ frame: number; color: string; x: number; y: number; size: number; delay: number }> = ({
@@ -155,6 +156,9 @@ export const Scene01Hook: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#02020a", overflow: "hidden" }}>
+      {/* Real photo layers – cinematic blend */}
+      <CircuitBoardBG opacity={0.18} />
+      <GPUCloseupBG opacity={0.22} />
       <SceneBackground
         accentColor="#00e5ff"
         variant="tech"

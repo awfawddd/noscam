@@ -9,6 +9,7 @@ import { NeonText } from "../components/ui/NeonText";
 import { GPUCard } from "../components/GPUCard";
 import { VoiceoverCaption } from "../components/VoiceoverCaption";
 import { RTX_6000_LINEUP } from "../data/gpuData";
+import { GPUCloseupBG, CircuitBoardBG } from "../components/ui/ImageBackground";
 
 export const Scene03Lineup: React.FC = () => {
   const frame = useCurrentFrame();
@@ -33,6 +34,9 @@ export const Scene03Lineup: React.FC = () => {
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#030310", overflow: "hidden" }}>
+      {/* GPU hardware photo layers */}
+      <GPUCloseupBG opacity={0.28} />
+      <CircuitBoardBG opacity={0.12} />
       <SceneBackground
         accentColor="#ea00d9"
         variant="tech"
